@@ -12,5 +12,10 @@
     "build:web:tv": "npm --workspace apps/smart-tv-web run build",
     "package:tizen": "npm --workspace apps/smart-tv-web run package:tizen",
     "package:webos": "npm --workspace apps/smart-tv-web run package:webos"
-  }
+  },
+  "engines": {
+    "node": ">=22.12.0 <23",
+    "npm": ">=10"
+  },
+  "packageManager": "npm@10.9.2"
 }
