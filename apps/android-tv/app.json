@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Peachstream TV",
+    "slug": "peachstream-tv",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.stacknova.peachstreamtv",
+      "versionCode": 1,
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "plugins": [
+      "expo-video"
+    ]
+  }
+}
