@@ -1,0 +1,21 @@
+name: Android TV APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['apps/android-tv/**','packages/core/**','.github/workflows/android-tv.yml']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm install
+      - run: cd apps/android-tv && npx expo prebuild --platform android
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - run: cd apps/android-tv/android && chmod +x gradlew && ./gradlew assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: peachstream-tv-android-apk
+          path: apps/android-tv/android/app/build/outputs/apk/release/*.apk
