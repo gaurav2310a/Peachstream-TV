@@ -1,0 +1,25 @@
+{
+  "name": "@peachstream-tv/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "package:tizen": "npm run build && tizen package -t wgt -s \"$TIZEN_CERT\" -- \"$PWD/dist\"",
+    "package:webos": "npm run build && ares-package dist -o artifacts"
+  },
+  "dependencies": {
+    "@peachstream-tv/core": "*",
+    "hls.js": "^1.6.15",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-web": "^0.21.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.0.0",
+    "typescript": "~5.9.2"
+  }
+}
