@@ -1,0 +1,16 @@
+{
+  "name": "peachstream-tv",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "android:tv": "npm --workspace apps/android-tv run android",
+    "web:tv": "npm --workspace apps/smart-tv-web run dev",
+    "build:web:tv": "npm --workspace apps/smart-tv-web run build",
+    "package:tizen": "npm --workspace apps/smart-tv-web run package:tizen",
+    "package:webos": "npm --workspace apps/smart-tv-web run package:webos"
+  }
+}
